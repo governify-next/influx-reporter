@@ -60,8 +60,7 @@ export const saveStates = async (states: State[]): Promise<void> => {
         const point = Point.measurement(requireName(bootEnv.INFLUX_STATES_MEASUREMENT))
             .setTimestamp(timestamp)
             .setTag('signatureId', requireName(state.signatureId))
-            .setTag('stateId', requireName(state._id))
-            .setTag('stateGenerationId', requireName(state.generationId));
+            .setTag('stateId', requireName(state._id));
         const valueAvailable = Number.isFinite(state.numericExpressionValue);
         points.push(
             point.copy().setFields(
